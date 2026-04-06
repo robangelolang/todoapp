@@ -11,8 +11,7 @@ export default function Todo(props) {
 
         if (json.acknowledged) {
             props.setTodos(currentTodos => {
-                return currentTodos
-                .map((currentTodo) => {
+                return currentTodos.map((currentTodo) => {
                     if (currentTodo._id === todoId) {
                         return { ...currentTodo, status: !currentTodo.status }
                     }
@@ -30,16 +29,17 @@ export default function Todo(props) {
         
         if (json.acknowledged) {
             props.setTodos(currentTodos => {
-                return currentTodos
-                    .filter((currentTodo) => (currentTodo._id !== todoId));
+                return currentTodos.filter((currentTodo) => (currentTodo._id !== todoId));
             });
         }
     }
 
-    
     return (
         <div className="todo">
-            <p>{props.todo.todo}</p>
+            <p className={props.todo.status ? "todo__text--completed" : ""}>
+                {props.todo.todo}
+            </p>
+            
             <div className="mutations">
                 <button
                     className="todo__status"
