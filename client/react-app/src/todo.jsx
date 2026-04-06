@@ -1,4 +1,4 @@
-export default function todo(props) {
+export default function Todo(props) {
     const updateTodo = async (todoId, todoStatus) => {
         const res = await fetch(`/api/todos/${todoId}`, {
             method: "PUT",
@@ -22,7 +22,6 @@ export default function todo(props) {
         }
     }
 
-
     const deleteTodo = async (todoId) => {
         const res = await fetch(`/api/todos/${todoId}`, {
             method: "DELETE"
@@ -36,8 +35,9 @@ export default function todo(props) {
             });
         }
     }
+
     
-     return (
+    return (
         <div className="todo">
             <p>{props.todo.todo}</p>
             <div className="mutations">
