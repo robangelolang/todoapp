@@ -1,4 +1,4 @@
-/*import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function App() {
   const [message, setMessage] = useState("");
@@ -21,7 +21,7 @@ export default function App() {
     </main>
   );
 }
-*/
+
 import { useEffect, useState } from "react";
 import Todo from "./todo";
 export default function App() {
@@ -52,7 +52,7 @@ useEffect(() => {
         setTodos(todos);
     }
     getTodos();
-}, []); // Empty dependency array means this runs once on mount
+}, []); 
 
   return (
     <main className="container">
